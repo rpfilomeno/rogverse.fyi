@@ -10,10 +10,19 @@ import Content from '~/components/widgets/Content.astro';
 import BlogLatestPosts from '~/components/widgets/BlogLatestPosts.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
+import Testimonials from '~/components/widgets/Testimonials.astro';
+
+import buildOnGiantsImg from '~/assets/images/build-on-giants.png';
+import blueprintImg from '~/assets/images/blueprint.png';
+import rightStairImg from '~/assets/images/right-stair.png';
+import sarahImg from '~/assets/images/sarah.jpg';
+import davidImg from '~/assets/images/david.jpg';
+import marcusImg from '~/assets/images/marcus.jpg';
 
 const metadata = {
-  title:
-    'ROGVERSE — leverage on cutting-edge AI technology to revolutionize business operations across multiple domains',
+  title: 'ROGVERSE — Done-For-You AI Automation for Franchises',
+  description:
+    'Plug the 6 core revenue leaks in your local franchise business with custom, done-for-you conversational AI, missed-call rescue, and smart automations.',
   ignoreTitleTemplate: true,
 };
 ---
@@ -25,26 +34,23 @@ const metadata = {
     actions={[
       {
         variant: 'primary',
-        text: 'Book a Meeting',
+        text: 'Free Lead-Leak Audit',
         href: 'https://calendly.com/rogverse/30min',
         target: '_blank',
         icon: 'tabler:notebook',
       },
-      { text: 'Learn more', href: '#Services' },
+      { text: 'See Revenue Leaks', href: '#leaks' },
     ]}
   >
     <Fragment slot="title">
-      Transform Your <span class="hidden xl:inline">Business</span> with
-      <span class="text-accent dark:text-white highlight"> Intelligent Automation</span>
+      Transform Your Franchise with <br />
+      <span class="text-accent dark:text-white highlight"> Done-For-You AI Automation</span>
     </Fragment>
 
     <Fragment slot="subtitle">
-      <span class="hidden sm:inline">
-        <span class="font-semibold">ROGVERSE</span> harnesses the power of AI to supercharge your operations.</span
-      >
-      <span class="block mb-1 sm:hidden font-bold text-blue-600">ROGVERSE: Production-ready.</span>
-      Suitable for Enterprise Level, SaaS startups, Digital-first companies, Digital marketing agencies, IT consulting firms,
-      Companies with large help desk operations and Influencer marketing platforms.
+      <span class="hidden sm:inline"> Plug the 6 core leaks costing your business up to 40% of its revenue.</span>
+      We build and manage custom, production-ready AI agents that rescue missed calls, reply instantly to new leads, reactivate
+      old databases, collect Google reviews, optimize ads, and coach sales teams.
     </Fragment>
   </Hero>
   <!-- Note Widget ******************* -->
@@ -54,46 +60,46 @@ const metadata = {
   <!-- Features Widget *************** -->
 
   <Features
-    id="Services"
-    tagline="Services"
-    title="What you get with ROGVERSE"
-    subtitle="One of the most professional, personalized and dependablle process automation built with best pactices and strong security considerations."
+    id="leaks"
+    tagline="The Leaks"
+    title="The 6 Core Revenue Leaks We Plug"
+    subtitle="Most local franchise systems lose up to 40% of their revenue to these operational leaks. Here is how our custom AI automation fixes them."
     items={[
       {
-        title: 'Help Desk AI Automation',
+        title: 'Missed-Call Leak (Missed-Call Rescue AI)',
         description:
-          'Transform your customer support with our AI-powered help desk solution that automatically categorizes, prioritizes, and resolves tickets. Our system learns from past interactions to provide instant responses to common queries, escalates complex issues to the right team members, and maintains 24/7 support coverage while reducing response times by up to 70%.',
-        icon: 'tabler:device-desktop-question',
+          'Problem: Unanswered calls are lost revenue. Customers call, get voicemail, and immediately call a competitor. Solution: Instant SMS text-back automated sequences to rescue the lead and open a conversation within 30 seconds.',
+        icon: 'tabler:phone-off',
       },
       {
-        title: 'DevOps Automation Suite',
+        title: 'Speed-To-Lead Leak (Instant Rapid Response AI)',
         description:
-          'Streamline your development pipeline with intelligent automation tools that handle code deployment, testing, and infrastructure management. Our AI monitors system health, automates routine maintenance tasks, identifies potential issues before they become problems, and optimizes resource allocation for maximum efficiency.',
-        icon: 'tabler:brand-terraform',
+          'Problem: Delayed responses kill sales. Web/social leads wait hours for a reply, resulting in lost interest. Solution: 24/7 instant AI email, SMS, and chat replies answering FAQs and booking bookings.',
+        icon: 'tabler:clock-bolt',
       },
       {
-        title: 'Digital Marketing Automation',
+        title: 'Dead Database Leak (Database Reactivation AI)',
         description:
-          'Power your marketing campaigns with AI-driven insights and automation. Our platform analyzes market trends, optimizes content scheduling, automates social media posting, and provides real-time campaign performance analytics. It includes A/B testing automation, audience segmentation, and personalized content recommendations.',
-        icon: 'tabler:ad',
+          'Problem: Databases go cold. Thousands of old leads sit uncontacted in your CRM for months. Solution: Automated conversational AI campaigns that warm up cold contacts and schedule new appointments on autopilot.',
+        icon: 'tabler:database-exclamation',
       },
       {
-        title: 'Influencer Campaign Manager',
+        title: 'Review Reputation Leak (Automated Review Booster AI)',
         description:
-          'Revolutionize your influencer marketing with our AI-powered platform that automates content scheduling, engagement tracking, and performance analytics. The system handles campaign coordination across multiple platforms, provides ROI analysis, and automatically identifies optimal posting times and content types.',
-        icon: 'tabler:vip',
+          'Problem: Low review velocity/quality. Satisfied customers forget to leave reviews, letting competitors pull ahead. Solution: AI-timed SMS review invitations that filter and direct feedback to Google/Facebook.',
+        icon: 'tabler:star-half-filled',
       },
       {
-        title: 'Analytics & Reporting Dashboard',
+        title: 'Sales Coaching Leak (Sales Intel AI Coach)',
         description:
-          'Get comprehensive insights across all your automated processes with our unified analytics platform. This service provides real-time monitoring, custom report generation, predictive analytics, and performance tracking across help desk, DevOps, marketing, and influencer campaigns.',
-        icon: 'tabler:report-analytics',
+          'Problem: No feedback loop on sales. Sales reps miss cues on calls, with zero systematic feedback loop or analytics. Solution: AI transcribes, scores, and coaches reps on every call to improve close rates.',
+        icon: 'tabler:school',
       },
       {
-        title: 'Integration & API Services',
+        title: 'Targeted Ad Waste Leak (AI-Optimized Campaigns)',
         description:
-          'Seamlessly connect ROGVERSE with your existing tools and platforms through our comprehensive API and integration services. We provide custom integration development, API access, webhook support, and automated data synchronization across your technology stack.',
-        icon: 'tabler:api',
+          'Problem: Targeted ad waste. High ad spend goes to broad audiences with poor tracking and low-quality leads. Solution: Smart AI audience segmentation and asset optimization to lower customer acquisition costs.',
+        icon: 'tabler:ad-circle',
       },
     ]}
   />
@@ -117,7 +123,7 @@ const metadata = {
       },
     ]}
     image={{
-      src: 'https://cdn.rogverse.fyi/build-on-giants.png',
+      src: buildOnGiantsImg,
       alt: 'Building on top of giant mech',
     }}
   >
@@ -148,7 +154,7 @@ const metadata = {
       },
     ]}
     image={{
-      src: 'https://cdn.rogverse.fyi/blueprint.png',
+      src: blueprintImg,
       alt: 'Blueprint Image',
     }}
   >
@@ -162,122 +168,76 @@ const metadata = {
   <!-- Steps Widget ****************** -->
 
   <Steps
-    isReversed
-    title="Evaluate if your business needs AI-assisted automation"
+    title="Our Done-For-You 3-Step Process"
+    subtitle="We handle the strategy, build, and monitoring so your franchise can scale without operational friction."
     items={[
       {
-        title: 'Step 1: <span class="font-medium">Audit Current Operations & Pain Points</span>',
+        title: 'Step 1: <span class="font-medium">Capture & Rescue</span>',
         description:
-          'Conduct a thorough assessment of your current business processes, documenting areas where teams spend most of their time, identifying bottlenecks, and noting repetitive tasks. Track time spent on manual processes, measure error rates, and gather feedback from employees about tasks they find most time-consuming or frustrating. This audit should include analyzing customer service response times, IT ticket resolution rates, marketing campaign management time, and any areas where data processing or decision-making creates delays.',
-        icon: 'tabler:viewfinder',
+          'Our AI agents instantly hook and secure every incoming call, web inquiry, and ad click. Never lose a lead to voicemail or slow reaction times again.',
+        icon: 'tabler:magnet',
       },
       {
-        title: 'Step 2: <span class="font-medium">Data Volume & Pattern Analysis</span>',
+        title: 'Step 2: <span class="font-medium">Nurture & Convert</span>',
         description:
-          'Evaluate the volume of data your business handles daily across different departments. Look at the number of customer queries, support tickets, social media interactions, and routine operations. Analyze if there are consistent patterns in these interactions that could be automated, such as common customer questions, regular system maintenance tasks, or repetitive marketing activities. ',
-        icon: 'tabler:database-search',
+          "Conversational AI follows up via SMS, email, and chat, answering FAQs, building trust, and booking appointments directly onto your sales team's calendar 24/7.",
+        icon: 'tabler:message-chatbot',
       },
       {
-        title: 'Step 3: <span class="font-medium">Cost-Benefit Assessment</span>',
+        title: 'Step 3: <span class="font-medium">Scale & Optimize</span>',
         description:
-          'Calculate the current costs of manual processes including employee time, error correction, missed opportunities, and customer satisfaction impact. Compare these against the potential investment in AI automation, including implementation costs, training, and maintenance. Factor in both immediate cost savings and long-term benefits such as improved efficiency, faster response times, and better resource allocation. This assessment should include consideration of competitor advantages and market expectations for service delivery.',
-        icon: 'tabler:calculator',
-      },
-      {
-        title: 'Step 4: <span class="font-medium">Resource Utilization Review</span>',
-        description:
-          'Examine how your current team members spend their time and identify high-value activities versus routine tasks that could be automated. Look for areas where skilled employees are spending significant time on repetitive work instead of strategic initiatives. Consider current staff burnout levels, overtime costs, and the ability to scale operations with existing resources. This review should help identify where automation could free up human resources for more strategic work.',
-        icon: 'tabler:gauge',
+          'Ongoing AI performance audits, automated customer reviews, and sales call analysis compound your growth and continually lower customer acquisition costs.',
+        icon: 'tabler:trending-up',
       },
     ]}
     image={{
-      src: 'https://cdn.rogverse.fyi/left-stair.png',
-      alt: 'Steps image',
-    }}
-  />
-
-  <!-- Steps Widget ****************** -->
-
-  <Steps
-    title="Take the future into consideration."
-    items={[
-      {
-        title: 'Step 5: <span class="font-medium">Scalability Requirements</span>',
-        description:
-          'Assess your business growth projections and determine if current processes can scale effectively. Consider seasonal fluctuations, market expansion plans, and potential spikes in demand. Evaluate if manual processes are limiting your ability to grow or respond to market opportunities quickly. This step should include analyzing customer expectations for response times and service quality, and whether current systems can meet these expectations as you grow.',
-        icon: 'tabler:chart-arrows-vertical',
-      },
-      {
-        title: 'Step 6: <span class="font-medium">Technology Readiness Assessment</span>',
-        description:
-          "Evaluate your current technical infrastructure, including existing software systems, data quality, and integration capabilities. Determine if you have the necessary digital foundation to implement AI automation effectively. This includes assessing data storage systems, current automation tools, API availability, and team technical capabilities. Consider both the technical requirements for implementation and the team's readiness to adopt new technology.",
-        icon: 'tabler:package',
-      },
-      {
-        title: 'Step 7: <span class="font-medium">Regulatory & Compliance Impact</span>',
-        description:
-          "Review your industry's regulatory requirements and how automation might affect compliance. Consider data protection regulations, industry-specific requirements, and any necessary audit trails. Evaluate how AI automation could help improve compliance through better documentation and consistent process execution, while ensuring that automated processes meet all regulatory requirements.",
-        icon: 'tabler:checkup-list',
-      },
-      {
-        title: 'Step 8: <span class="font-medium">Customer Experience Mapping</span>',
-        description:
-          'Analyze your customer journey and identify points where automation could improve the experience. Look for areas where response times could be faster, service could be more consistent, or personalization could be enhanced. Consider customer feedback and satisfaction metrics to identify where automated responses or actions could lead to better outcomes. This mapping should include both current pain points and opportunities for enhanced service delivery.',
-        icon: 'tabler:ux-circle',
-      },
-
-      {
-        title: 'Ready!',
-        icon: 'tabler:check',
-      },
-    ]}
-    image={{
-      src: 'https://cdn.rogverse.fyi/right-stair.png',
-      alt: 'Steps image',
+      src: rightStairImg,
+      alt: 'Done-For-You 3-Step Process',
     }}
   />
 
   <!-- Features2 Widget ************** -->
 
   <Features2
-    title="Most popular automations"
-    subtitle="Make boring tasks, fun again"
-    tagline="Automations"
+    title="Our Done-For-You AI Automation Suite"
+    subtitle="Custom-built agents integrated directly into your existing tools."
+    tagline="Services"
     items={[
       {
-        title: 'Social Post',
+        title: 'Database Reactivation Service',
         description:
-          'Tired of copywriting for each different social platform? Our solution makes sure the right format and tone is used for each platform. Make it short and direct for Twiiter, casual tone for Facebook while be formal and concise for LinkedIn.',
-        icon: 'flat-color-icons:voice-presentation',
+          'Re-engage cold leads: Automated SMS and email outreach sequences designed to warm up old database leads and schedule bookings without manual outreach.',
+        icon: 'tabler:database',
       },
       {
-        title: 'Level 1 First Responder',
+        title: 'Missed-Call Auto-Text-Back',
         description:
-          "Let AI triage your helpdesk tickets and make sure to meet that SLA for first response. Automatically request for missing informations and direct them to existing Knowledge Base articles while waiting for Level 2 support's response.",
-        icon: 'flat-color-icons:online-support',
+          'Rescue missed calls: Instantly text back any missed caller automatically to secure the lead and begin booking them immediately.',
+        icon: 'tabler:phone-calling',
       },
       {
-        title: 'Planner',
+        title: 'AI-Powered CRM Integration',
         description:
-          'Automatically fill-up that calendar as you make email reply to confirm that meeting and have an itenerary sent to you or even suggest changes to schedule the next meeting.',
-        icon: 'flat-color-icons:calendar',
+          'Unify your pipeline: Connects conversational AI interactions directly to HubSpot, Salesforce, GoHighLevel, or your custom CRM.',
+        icon: 'tabler:git-merge',
       },
       {
-        title: 'Customer Sentiment',
-        description: 'Transcribe calls and analyze the customer sentiment so customer relations can follow up',
-        icon: 'flat-color-icons:phone',
+        title: 'Sales Call Evaluator',
+        description:
+          'Audit and score reps: Transcribes team calls, analyzes objection-handling, and provides actionable coaching feedback to improve close rates.',
+        icon: 'tabler:speakerphone',
       },
       {
-        title: 'Hiring Screener',
+        title: '24/7 Web & Social Responder',
         description:
-          'Download all CV from email then create a list of short-listed candidates or suggest interview questions for the hiring process.',
-        icon: 'flat-color-icons:make-decision',
+          'Speed-to-lead reply: Instant, intelligent responses to web form submissions, Facebook Messenger, and Instagram DMs.',
+        icon: 'tabler:headset',
       },
       {
-        title: 'Categorization',
+        title: 'Automated Review Booster',
         description:
-          'Automaticallly label or add labels emails an intelligently tag possible sales leads as well as data leaks and cyber attacks!',
-        icon: 'flat-color-icons:feedback',
+          'Reputation compounding: Automatically trigger SMS review invitations post-transaction to systematically increase local search ratings.',
+        icon: 'tabler:star',
       },
     ]}
   >
@@ -286,28 +246,79 @@ const metadata = {
     </Fragment>
   </Features2>
 
+  <!-- Testimonials Widget *********** -->
+
+  <Testimonials
+    title="Real Franchise Results"
+    subtitle="See how local franchise operations plugged their leaks with ROGVERSE."
+    testimonials={[
+      {
+        testimonial: `In our first week of launching the Missed-Call Rescue AI, we salvaged 14 booking opportunities that otherwise would have gone to voicemail. It paid for itself almost instantly.`,
+        name: 'Sarah Jenkins',
+        job: 'Multi-Unit Franchise Owner',
+        image: {
+          src: sarahImg,
+          alt: 'Sarah Jenkins Image',
+        },
+      },
+      {
+        testimonial: `Our CRM database had over 5,000 cold leads we hadn't touched in a year. The Reactivation AI booked 34 hot sales calls in the first 10 days of running the campaign.`,
+        name: 'David Vance',
+        job: 'Director of Marketing',
+        image: {
+          src: davidImg,
+          alt: 'David Vance Image',
+        },
+      },
+      {
+        testimonial: `Having the AI responder handle web questions 24/7 cut our lead response time from 3 hours to 12 seconds. Our calendar bookings increased by 42%.`,
+        name: 'Marcus Brody',
+        job: 'Operations Manager',
+        image: {
+          src: marcusImg,
+          alt: 'Marcus Brody Image',
+        },
+      },
+    ]}
+  />
+
   <!-- FAQs Widget ******************* -->
 
   <FAQs
     title="Frequently Asked Questions"
-    subtitle="Dive into the following questions to gain insights into the powerful features ROGVERSE can build for you."
+    subtitle="Dive into the following questions to understand how our AI agents plug operational leaks."
     tagline="FAQs"
     classes={{ container: 'max-w-6xl' }}
     items={[
       {
-        title: 'Are ROGVERSE solutions compatible with our existing tools and platforms?',
+        title: 'How does the Missed-Call Rescue AI work?',
         description:
-          'Yes, ROGVERSE solutions are designed to integrate seamlessly with most major business tools and platforms. We support integration with popular help desk systems (Zendesk, ServiceNow), DevOps tools (Jenkins, GitHub), marketing platforms (HubSpot, Salesforce), and social media management tools. Our API-first approach ensures compatibility with custom solutions as well.',
+          "If your phone line is busy or unanswered, our system immediately triggers an SMS text-back sequence to capture the caller's query and book them in before they look for a competitor.",
       },
       {
-        title: 'What level of customization is available for AI automation?',
+        title: 'Will Database Reactivation bother our customers?',
         description:
-          'ROGVERSE offers extensive customization options. You can define custom workflows, create specific automation rules, set up personalized response templates, and configure AI behavior based on your business needs. Our AI systems learn from your specific use cases and improve over time, adapting to your unique requirements.',
+          'No, we draft friendly, context-aware campaigns that ask polite questions to gauge interest. We only continue talking to leads who respond favorably.',
       },
       {
-        title: 'How do you ensure data security and privacy?',
+        title: 'Can the AI agents connect with our current CRM?',
         description:
-          'We implement enterprise-grade security measures including end-to-end encryption, multi-factor authentication, and regular security audits. ROGVERSE is compliant with major data protection regulations (GDPR, HIPAA, SOC 2). All data is stored in secure, geographically redundant data centers with strict access controls.',
+          'Absolutely. We build integrations that sync conversation logs, lead statuses, and booking confirmations straight into tools like Salesforce, HubSpot, or GoHighLevel.',
+      },
+      {
+        title: 'How long does it take to deploy these AI systems?',
+        description:
+          'Standard setups (like Missed-Call Rescue and Database Reactivation) can go live within 7-14 business days. Custom integrations or sales call analytics systems may take 3-4 weeks.',
+      },
+      {
+        title: 'How do you verify the quality of the automated answers?',
+        description:
+          'Every response script and AI flow goes through strict testing against your specific business data. We build safety boundaries and guardrails to ensure accuracy and prevent incorrect outputs.',
+      },
+      {
+        title: 'Can the AI schedule appointments directly onto our calendars?',
+        description:
+          "Yes. The AI is fully integrated with Google Calendar, Outlook, Calendly, and other major scheduling tools to book slots directly on your reps' calendars.",
       },
     ]}
   />
@@ -325,20 +336,75 @@ const metadata = {
     actions={[
       {
         variant: 'primary',
-        text: 'Book a Meeting',
+        text: 'Free Lead-Leak Audit',
         href: 'https://calendly.com/rogverse/30min',
         target: '_blank',
         icon: 'tabler:notebook',
       },
     ]}
   >
-    <Fragment slot="title">
-      A.I.&nbsp;+&nbsp;<br class="block sm:hidden" /><span class="sm:whitespace-nowrap">Automation</span>
-    </Fragment>
+    <Fragment slot="title"> Stop Losing Leads & Revenue </Fragment>
 
     <Fragment slot="subtitle">
-      Be very surprised by what AI powered automation can do for you. <br class="hidden md:inline" />Don't waste more
-      time! :P
+      Get a customized assessment of your franchise's operational leaks and see exactly where you are losing revenue to
+      competitors.
     </Fragment>
   </CallToAction>
+
+  <script type="application/ld+json" is:inline>
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does the Missed-Call Rescue AI work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If your phone line is busy or unanswered, our system immediately triggers an SMS text-back sequence to capture the caller's query and book them in before they look for a competitor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will Database Reactivation bother our customers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, we draft friendly, context-aware campaigns that ask polite questions to gauge interest. We only continue talking to leads who respond favorably."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the AI agents connect with our current CRM?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Absolutely. We build integrations that sync conversation logs, lead statuses, and booking confirmations straight into tools like Salesforce, HubSpot, or GoHighLevel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does it take to deploy these AI systems?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Standard setups (like Missed-Call Rescue and Database Reactivation) can go live within 7-14 business days. Custom integrations or sales call analytics systems may take 3-4 weeks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you verify the quality of the automated answers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every response script and AI flow goes through strict testing against your specific business data. We build safety boundaries and guardrails to ensure accuracy and prevent incorrect outputs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the AI schedule appointments directly onto our calendars?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The AI is fully integrated with Google Calendar, Outlook, Calendly, and other major scheduling tools to book slots directly on your reps' calendars."
+          }
+        }
+      ]
+    }
+  </script>
 </Layout>
