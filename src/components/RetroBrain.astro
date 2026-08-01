@@ -196,7 +196,7 @@ const { height = '400px', color = '#00ff41', zoom = 350 } = Astro.props;
   const stemGeo = new THREE.CylinderGeometry(12, 8, 60, 16, 8);
   const sPos = stemGeo.attributes.position;
   for (let i = 0; i < sPos.count; i++) {
-    let vx = sPos.getX(i);
+    const vx = sPos.getX(i);
     let vy = sPos.getY(i);
     let vz = sPos.getZ(i);
 
@@ -248,7 +248,7 @@ const { height = '400px', color = '#00ff41', zoom = 350 } = Astro.props;
 
   // Handle Resize
   const resizeObserver = new ResizeObserver((entries) => {
-    for (let entry of entries) {
+    for (const entry of entries) {
       const w = entry.contentRect.width;
       const h = entry.contentRect.height;
       camera.aspect = w / h;
