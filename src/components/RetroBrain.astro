@@ -6,28 +6,11 @@ interface Props {
   zoom?: number;
 }
 
-const { height = '400px', color = '#00ff41', zoom = 300 } = Astro.props;
+const { height = '400px', color = '#00ff41', zoom = 350 } = Astro.props;
 ---
 
 <div class="brain-wrapper" data-zoom={zoom} style={`--theme-color: ${color}; height: ${height};`}>
-  <svg
-    id="brain-svg"
-    viewBox="-600 -600 1200 1200"
-    preserveAspectRatio="xMidYMid meet"
-    aria-label="3D Retro AI Brain visualization"
-  >
-    <defs>
-      <filter id="glow">
-        <feGaussianBlur stdDeviation="2.5" result="coloredBlur"></feGaussianBlur>
-        <feMerge>
-          <feMergeNode in="coloredBlur"></feMergeNode>
-          <feMergeNode in="SourceGraphic"></feMergeNode>
-        </feMerge>
-      </filter>
-    </defs>
-    <!-- Group for points and connections -->
-    <g id="brain-structure" filter="url(#glow)"></g>
-  </svg>
+  <div id="brain-container"></div>
 </div>
 
 <style>
@@ -42,9 +25,16 @@ const { height = '400px', color = '#00ff41', zoom = 300 } = Astro.props;
     border-radius: 8px;
   }
 
-  svg {
+  #brain-container {
     width: 100%;
     height: 100%;
+  }
+
+  #brain-container :global(canvas) {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.4)) drop-shadow(0 0 15px rgba(255, 0, 255, 0.25));
     cursor: crosshair;
   }
 
@@ -63,245 +53,211 @@ const { height = '400px', color = '#00ff41', zoom = 300 } = Astro.props;
 </style>
 
 <script>
-  // ---------------------------------------------------------
-  // Configuration
-  // ---------------------------------------------------------
-  const POINT_COUNT = 180;
-  const CONNECTION_DISTANCE = 50;
-  const ROTATION_SPEED = 0.005;
-  const MOUSE_SENSITIVITY = 0.0001;
+  import * as THREE from 'three';
+
   const wrapper = document.querySelector('.brain-wrapper');
-  const ZOOM = parseFloat(wrapper?.getAttribute('data-zoom') || '400');
+  const container = document.getElementById('brain-container');
+  if (wrapper && container) {
+    const ZOOM = parseFloat(wrapper.getAttribute('data-zoom') || '350');
 
-  // ---------------------------------------------------------
-  // Math & 3D Logic
-  // ---------------------------------------------------------
-  class Point3D {
-    x: number;
-    y: number;
-    z: number;
-    originX: number;
-    originY: number;
-    originZ: number;
+  // Scene setup
+  const scene = new THREE.Scene();
 
-    constructor(x: number, y: number, z: number) {
-      this.x = x;
-      this.y = y;
-      this.z = z;
-      this.originX = x;
-      this.originY = y;
-      this.originZ = z;
-    }
+  // Camera setup
+  const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 1, 1000);
+  camera.position.z = ZOOM;
 
-    rotate(angleX: number, angleY: number) {
-      // Rotation Matrix for Y axis
-      const cosY = Math.cos(angleY);
-      const sinY = Math.sin(angleY);
-      let x1 = this.originX * cosY - this.originZ * sinY;
-      let z1 = this.originZ * cosY + this.originX * sinY;
+  // Renderer setup
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setSize(container.clientWidth, container.clientHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  container.appendChild(renderer.domElement);
 
-      // Rotation Matrix for X axis
-      const cosX = Math.cos(angleX);
-      const sinX = Math.sin(angleX);
-      let y1 = this.originY * cosX - z1 * sinX;
-      let z2 = z1 * cosX + this.originY * sinX;
+  // Group to rotate everything together
+  const brainGroup = new THREE.Group();
+  scene.add(brainGroup);
 
-      this.x = x1;
-      this.y = y1;
-      this.z = z2;
-    }
-
-    project(perspective: number) {
-      const scale = perspective / (perspective + this.z);
-      return {
-        x: this.x * scale,
-        y: this.y * scale,
-        scale: scale,
-        alpha: scale, // fade out points further back
-      };
-    }
-  }
-
-  // ---------------------------------------------------------
-  // Main Logic
-  // ---------------------------------------------------------
-  const container = document.getElementById('brain-structure');
-  const svg = document.getElementById('brain-svg');
-  const points: Point3D[] = [];
-  const svgElements: { circle: SVGCircleElement; point: Point3D }[] = [];
-  const lines: { line: SVGLineElement; p1: Point3D; p2: Point3D }[] = [];
-
-  let angleX = 0;
-  let angleY = 0;
-  let targetAngleX = 0;
-  let targetAngleY = 0;
-  let autoRotateY = 0;
-
-  // Initialize Points in a Brain Shape
-  function initBrain() {
-    for (let i = 0; i < POINT_COUNT; i++) {
-      // Create two hemispheres
-      const hemisphere = i % 2 === 0 ? 1 : -1;
-      // Left = -1 (Magenta), Right = 1 (Cyan)
-      const color = hemisphere === -1 ? '#ff00ff' : '#00ffff';
-
-      // Spherical coordinates with some noise for irregularity
-      const theta = Math.random() * Math.PI * 2; // Longitude
-      const phi = Math.acos(Math.random() * 2 - 1); // Latitude
-
-      const radius = 180 + Math.random() * 20;
-
-      // Convert to Cartesian
-      let x = radius * Math.sin(phi) * Math.cos(theta);
-      let y = radius * Math.sin(phi) * Math.sin(theta);
-      let z = radius * Math.cos(phi);
-
-      // SQUASH IT: Brains are not spheres.
-      // Flatten the bottom slightly
-      y = y * 0.8;
-      // Elongate front-to-back (Z-axis)
-      z = z * 1.2;
-      // Separate hemispheres (X-axis)
-      x = Math.abs(x) * hemisphere + hemisphere * 20;
-
-      const p = new Point3D(x, y, z);
-      points.push(p);
-
-      // Create SVG Circle for this point
-      const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-      circle.setAttribute('r', (Math.random() * 2 + 1).toString());
-      circle.setAttribute('fill', color);
-      circle.setAttribute('data-color', color);
-      container?.appendChild(circle);
-      svgElements.push({ circle, point: p });
-    }
-
-    // Generate static connections (synapses)
-    // We do this once to avoid O(N^2) checks every frame
-    points.forEach((p1, index) => {
-      const h1 = index % 2 === 0 ? 1 : -1;
-      const color1 = h1 === -1 ? '#ff00ff' : '#00ffff';
-
-      // Connect to nearest neighbors only
-      points.slice(index + 1).forEach((p2) => {
-        const dx = p1.originX - p2.originX;
-        const dy = p1.originY - p2.originY;
-        const dz = p1.originZ - p2.originZ;
-        const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
-
-        if (dist < CONNECTION_DISTANCE) {
-          const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-          line.setAttribute('stroke', color1);
-          line.setAttribute('stroke-width', '0.5');
-          line.setAttribute('opacity', '0.3');
-          container?.insertBefore(line, container.firstChild); // Put lines behind dots
-          lines.push({ line, p1, p2 });
-        }
-      });
+  // Helper to create holographic wireframe materials
+  const createMaterials = (hexColor: string) => {
+    const wireframeMat = new THREE.MeshBasicMaterial({
+      color: new THREE.Color(hexColor),
+      wireframe: true,
+      transparent: true,
+      opacity: 0.8,
+      blending: THREE.AdditiveBlending,
     });
+
+    const solidMat = new THREE.MeshBasicMaterial({
+      color: new THREE.Color('#0a0714'),
+      transparent: true,
+      opacity: 0.35,
+      side: THREE.DoubleSide,
+    });
+
+    return { wireframeMat, solidMat };
+  };
+
+  const leftTheme = createMaterials('#ff00ff'); // Magenta
+  const rightTheme = createMaterials('#00ffff'); // Cyan
+
+  // Generate Lobes
+  function createLobe(hemisphere: number) {
+    const theme = hemisphere === -1 ? leftTheme : rightTheme;
+
+    // 1. Cerebrum
+    const cerebrumGeo = new THREE.SphereGeometry(100, 32, 32);
+    const pos = cerebrumGeo.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      let vx = pos.getX(i);
+      let vy = pos.getY(i);
+      let vz = pos.getZ(i);
+
+      // Deform using polar coordinates to generate gyri folds
+      const currentRadius = Math.sqrt(vx * vx + vy * vy + vz * vz);
+      const theta = Math.atan2(vz, vx);
+      const phi = Math.acos(vy / (currentRadius || 1));
+
+      const fold = Math.sin(theta * 6) * Math.cos(phi * 6) * 16;
+      const newRadius = currentRadius + fold;
+
+      vx = newRadius * Math.sin(phi) * Math.cos(theta);
+      vy = newRadius * Math.sin(phi) * Math.sin(theta);
+      vz = newRadius * Math.cos(phi);
+
+      // Shape to cerebrum proportions
+      vy = vy * 0.85;
+      vz = vz * 1.25;
+
+      if (vy < 0) {
+        vy = vy * 0.9;
+      } else {
+        vy = vy * 1.05;
+      }
+
+      // Hemisphere separation & flat inner face
+      if (hemisphere === 1) {
+        vx = Math.abs(vx);
+        if (vx < 4) vx = 4;
+        vx += 12;
+      } else {
+        vx = -Math.abs(vx);
+        if (vx > -4) vx = -4;
+        vx -= 12;
+      }
+
+      pos.setXYZ(i, vx, vy, vz);
+    }
+    cerebrumGeo.computeVertexNormals();
+
+    const cerebrumSolid = new THREE.Mesh(cerebrumGeo, theme.solidMat);
+    const cerebrumWire = new THREE.Mesh(cerebrumGeo, theme.wireframeMat);
+    brainGroup.add(cerebrumSolid, cerebrumWire);
+
+    // 2. Cerebellum
+    const cerebellumGeo = new THREE.SphereGeometry(35, 20, 20);
+    const cPos = cerebellumGeo.attributes.position;
+    for (let i = 0; i < cPos.count; i++) {
+      let vx = cPos.getX(i);
+      let vy = cPos.getY(i);
+      let vz = cPos.getZ(i);
+
+      const currentRadius = Math.sqrt(vx * vx + vy * vy + vz * vz);
+      const theta = Math.atan2(vz, vx);
+      const phi = Math.acos(vy / (currentRadius || 1));
+
+      const fold = Math.sin(theta * 10) * Math.cos(phi * 10) * 4;
+      const newRadius = currentRadius + fold;
+
+      vx = newRadius * Math.sin(phi) * Math.cos(theta);
+      vy = newRadius * Math.sin(phi) * Math.sin(theta);
+      vz = newRadius * Math.cos(phi);
+
+      vx = vx * 0.8;
+      vy = vy * 0.65 - 40;
+      vz = vz * 0.8 - 60;
+
+      // Offset hemisphere
+      vx = vx + hemisphere * 18;
+
+      cPos.setXYZ(i, vx, vy, vz);
+    }
+    cerebellumGeo.computeVertexNormals();
+
+    const cerebellumSolid = new THREE.Mesh(cerebellumGeo, theme.solidMat);
+    const cerebellumWire = new THREE.Mesh(cerebellumGeo, theme.wireframeMat);
+    brainGroup.add(cerebellumSolid, cerebellumWire);
   }
 
-  // ---------------------------------------------------------
-  // Interaction
-  // ---------------------------------------------------------
-  svg?.addEventListener('mousemove', (e) => {
-    const rect = svg.getBoundingClientRect();
+  // Create left and right lobes
+  createLobe(-1);
+  createLobe(1);
+
+  // 3. Brain Stem
+  const stemGeo = new THREE.CylinderGeometry(12, 8, 60, 16, 8);
+  const sPos = stemGeo.attributes.position;
+  for (let i = 0; i < sPos.count; i++) {
+    let vx = sPos.getX(i);
+    let vy = sPos.getY(i);
+    let vz = sPos.getZ(i);
+
+    const progress = (vy + 30) / 60;
+    vz = vz - 12 - (1 - progress) * 10;
+    vy = vy - 75;
+
+    sPos.setXYZ(i, vx, vy, vz);
+  }
+  stemGeo.computeVertexNormals();
+
+  const stemTheme = createMaterials('#00ffff');
+  const stemSolid = new THREE.Mesh(stemGeo, stemTheme.solidMat);
+  const stemWire = new THREE.Mesh(stemGeo, stemTheme.wireframeMat);
+  brainGroup.add(stemSolid, stemWire);
+
+  // Mouse Interaction Rotations
+  let targetRotationY = 0;
+  let targetRotationX = 0;
+  let currentRotationY = 0;
+  let currentRotationX = 0;
+
+  window.addEventListener('mousemove', (e) => {
+    const rect = container.getBoundingClientRect();
     const x = e.clientX - rect.left - rect.width / 2;
     const y = e.clientY - rect.top - rect.height / 2;
 
-    targetAngleY = x * MOUSE_SENSITIVITY;
-    targetAngleX = -y * MOUSE_SENSITIVITY;
+    targetRotationY = x * 0.003;
+    targetRotationX = y * 0.003;
   });
 
-  // Reset when mouse leaves
-  svg?.addEventListener('mouseleave', () => {
-    targetAngleX = 0;
-    targetAngleY = 0;
-  });
-
-  // ---------------------------------------------------------
-  // Micro-Animations (Synapse Firing)
-  // ---------------------------------------------------------
-  function triggerPulse() {
-    if (svgElements.length === 0) return;
-
-    // Pick a random node
-    const targetIdx = Math.floor(Math.random() * svgElements.length);
-    const el = svgElements[targetIdx].circle;
-
-    // Flash white
-    el.style.transition = 'fill 0.1s, r 0.1s';
-    el.setAttribute('fill', '#ffffff');
-    el.setAttribute('r', '6'); // Grow
-
-    setTimeout(() => {
-      el.style.transition = 'fill 0.5s, r 0.5s';
-      const originalColor = el.getAttribute('data-color') || 'var(--theme-color)';
-      el.setAttribute('fill', originalColor);
-      el.setAttribute('r', (Math.random() * 2 + 1).toString());
-    }, 100);
-
-    // Randomize next pulse
-    setTimeout(triggerPulse, Math.random() * 500 + 200);
-  }
-
-  // ---------------------------------------------------------
   // Animation Loop
-  // ---------------------------------------------------------
+  let autoRotateTime = 0;
   function animate() {
-    // Smooth Interpolation (Lerp)
-    angleX += (targetAngleX - angleX) * 0.1;
-    angleY += (targetAngleY - angleY) * 0.1;
-
-    // Constant slow rotation
-    autoRotateY += ROTATION_SPEED;
-    const finalAngleY = angleY + autoRotateY;
-
-    // Update Points
-    points.forEach((p) => p.rotate(angleX, finalAngleY));
-
-    // Render Lines
-    lines.forEach((l) => {
-      const proj1 = l.p1.project(ZOOM);
-      const proj2 = l.p2.project(ZOOM);
-
-      // Culling lines behind center (simple occlusion)
-      if (proj1.scale < 0 || proj2.scale < 0) return;
-
-      l.line.setAttribute('x1', proj1.x.toFixed(1));
-      l.line.setAttribute('y1', proj1.y.toFixed(1));
-      l.line.setAttribute('x2', proj2.x.toFixed(1));
-      l.line.setAttribute('y2', proj2.y.toFixed(1));
-
-      // Fade lines in the back
-      const opacity = Math.min(proj1.alpha, proj2.alpha) * 0.4;
-      l.line.setAttribute('opacity', opacity.toString());
-    });
-
-    // Render Points
-    svgElements.forEach((item) => {
-      const proj = item.point.project(ZOOM);
-
-      // Update position
-      item.circle.setAttribute('cx', proj.x.toFixed(1));
-      item.circle.setAttribute('cy', proj.y.toFixed(1));
-
-      // Z-Scale (things closer are bigger)
-      // Note: We're scaling the entire element which affects position too,
-      // but it seems to create the desired retro distortion effect.
-      item.circle.setAttribute('transform', `scale(${proj.scale})`);
-
-      // Z-Index Hack: Sort DOM?
-      // SVG doesn't support z-index. To do true z-sorting we'd need to re-append elements.
-      // For performance, we just change opacity based on Z depth.
-      item.circle.setAttribute('opacity', proj.alpha.toString());
-    });
-
     requestAnimationFrame(animate);
+
+    autoRotateTime += 0.005;
+
+    // Smooth lerp for interaction rotation
+    currentRotationY += (targetRotationY - currentRotationY) * 0.05;
+    currentRotationX += (targetRotationX - currentRotationX) * 0.05;
+
+    // Apply auto rotation + user hover rotation
+    brainGroup.rotation.y = autoRotateTime + currentRotationY;
+    brainGroup.rotation.x = currentRotationX;
+
+    renderer.render(scene, camera);
   }
 
-  // Start
-  initBrain();
-  triggerPulse();
+  // Handle Resize
+  const resizeObserver = new ResizeObserver((entries) => {
+    for (let entry of entries) {
+      const w = entry.contentRect.width;
+      const h = entry.contentRect.height;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    }
+  });
+  resizeObserver.observe(container);
+
   animate();
+  }
 </script>
